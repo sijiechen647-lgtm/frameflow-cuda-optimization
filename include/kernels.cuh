@@ -7,6 +7,8 @@
 
 namespace frameflow {
 
+void set_kernel_block_shape(int x, int y);
+
 // Gaussian weights, generated from the function rather than hardcoded so that
 // --ksize and --sigma are meaningful. Matches cv::getGaussianKernel's formula
 // and normalisation so the GPU and CPU paths agree.
@@ -29,6 +31,29 @@ void upload_filter_weights(const std::vector<float>& w1d, const std::vector<floa
 // luminance (Y = 0.299R + 0.587G + 0.114B) to the correct bytes.
 void launch_bgr_to_grayscale(const uint8_t* d_bgr, uint8_t* d_gray,
                              int width, int height, cudaStream_t stream);
+
+// Fused first stage: BGR -> grayscale -> horizontal Gaussian blur. The source
+// image is loaded once, avoiding the d_gray global-memory write/read pair.
+void launch_fused_gray_horizontal(const uint8_t* d_bgr, uint8_t* d_gray, float* d_tmp,
+                                  int ksize, int width, int height, cudaStream_t stream);
+
+// ---- A/B/C experiment hooks (additive; the original CLI is unchanged) ------
+// Variant A: grayscale has already been written to d_src by
+// launch_bgr_to_grayscale; run ONLY the horizontal shared-memory Gaussian pass
+// into a float intermediate. This is the existing gaussianBlurHorizontalShared
+// kernel exposed on its own so the three first-stage implementations can be
+// compared with an otherwise identical downstream pipeline.
+void launch_gaussian_blur_horizontal_shared(const uint8_t* d_src, float* d_dst,
+                                            int ksize, int width, int height,
+                                            cudaStream_t stream);
+
+// Variant C: fused BGR -> grayscale -> horizontal Gaussian blur, where the
+// grayscale values (including the halo columns) are loaded collaboratively
+// into shared memory before the tap reduction. Produces the same grayscale
+// side output and the same float horizontal intermediate as A and B.
+void launch_fused_gray_horizontal_shared(const uint8_t* d_bgr, uint8_t* d_gray, float* d_tmp,
+                                         int ksize, int width, int height,
+                                         cudaStream_t stream);
 
 // Direct 2D convolution: ksize*ksize taps per output pixel, all from global
 // memory. The baseline the other variants are measured against.
@@ -57,6 +82,14 @@ void launch_gaussian_blur_separable(const uint8_t* d_src, float* d_tmp, uint8_t*
 void launch_gaussian_blur_shared(const uint8_t* d_src, float* d_tmp, uint8_t* d_dst,
                                  int ksize, int width, int height,
                                  cudaStream_t stream);
+
+void launch_gaussian_blur_vertical_shared(const float* d_src, uint8_t* d_dst,
+                                          int ksize, int width, int height,
+                                          cudaStream_t stream);
+
+void launch_fused_sobel(const uint8_t* d_bgr, uint8_t* d_gray, uint8_t* d_blur,
+                        uint8_t* d_edges, int ksize, int width, int height,
+                        cudaStream_t stream);
 
 // 3x3 gradients combined as the true magnitude sqrt(gx^2 + gy^2). Output
 // saturates at 255; see the kernel for what that costs.

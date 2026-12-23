@@ -1,0 +1,24 @@
+{
+  "environment": {
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "compute_capability": "12.0",
+    "driver": 13040,
+    "cuda_runtime": 12090,
+    "nvrtc_version": "12.4",
+    "compilation": "NVRTC (in-process) -> PTX compute_89 -> CUDA driver JIT to native sm_120. nvcc/CMake build is blocked by the sandbox's reg.exe ban; kernel device code is reused from frameflow/src/kernels.cu.",
+    "note": "All numbers are real CUDA-event / host-wall measurements on this machine."
+  },
+  "parameters": {
+    "block": [
+      16,
+      16
+    ],
+    "ksize": 5,
+    "sigma": 1.4,
+    "rounds": 5,
+    "frames_per_variant": 4,
+    "warmup": 30
+  },
+  "correctness_all_abc_bit_exact": true,
+  "cache_note": "4 or more deterministic BGR frames are generated once and held in host memory for every configuration; they are not regenerated inside timed regions. At 4K each frame is ~24.9 MB, far larger than GPU caches, so a single resident frame cannot be reused from cache; still, this is a buffer-resident microbenchmark, not a video-decode pipeline."
+}

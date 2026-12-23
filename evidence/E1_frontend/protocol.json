@@ -1,0 +1,6 @@
+{
+  "entry": "scripts/abc_experiment.py",
+  "protocol": "compute_89; default FMA; 30 warmups; 5 rotated rounds x 4 frames; frontend block 16x16",
+  "validation": "Own correctness.json; ABC stage equality and independent CPU reference",
+  "historical_measurements": true
+}

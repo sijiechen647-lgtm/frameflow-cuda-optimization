@@ -1,0 +1,6 @@
+{
+  "entry": "outputs/factorial_2x2/factorial_2x2.py",
+  "protocol": "compute_89; default FMA; uniform pinned; 30 warmups; 4 cyclic rounds x 1800 frames; wall clock including decode and optional encode/flush",
+  "validation": "Own 1080p and 4K frame hashes; 1800 frames per configuration",
+  "historical_measurements": true
+}

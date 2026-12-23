@@ -1,0 +1,1481 @@
+{
+  "cases": [
+    {
+      "resolution": "1920x1080",
+      "width": 1920,
+      "height": 1080,
+      "pattern": "standard",
+      "seed": 7,
+      "per_config": {
+        "A": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2073600
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2073600
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2073600
+            }
+          }
+        },
+        "V": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2073600
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2073600
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2073600
+            }
+          }
+        },
+        "S": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2073600
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2073600
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2073600
+            }
+          }
+        },
+        "VS": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2073600
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2073600
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2073600
+            }
+          }
+        },
+        "F": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2073600
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2073600
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2073600
+            }
+          }
+        }
+      },
+      "bit_exact": true,
+      "backends_mutual_bit_exact": true,
+      "F_edges_vs_A": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "mismatch": 0,
+        "compared": 2073600
+      },
+      "F_blur_vs_A": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "mismatch": 0,
+        "compared": 2073600
+      },
+      "pass": true
+    },
+    {
+      "resolution": "3840x2160",
+      "width": 3840,
+      "height": 2160,
+      "pattern": "standard",
+      "seed": 7,
+      "per_config": {
+        "A": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8294400
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8294400
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8294400
+            }
+          }
+        },
+        "V": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8294400
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8294400
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8294400
+            }
+          }
+        },
+        "S": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8294400
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8294400
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8294400
+            }
+          }
+        },
+        "VS": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8294400
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8294400
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8294400
+            }
+          }
+        },
+        "F": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8294400
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8294400
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8294400
+            }
+          }
+        }
+      },
+      "bit_exact": true,
+      "backends_mutual_bit_exact": true,
+      "F_edges_vs_A": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "mismatch": 0,
+        "compared": 8294400
+      },
+      "F_blur_vs_A": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "mismatch": 0,
+        "compared": 8294400
+      },
+      "pass": true
+    },
+    {
+      "resolution": "1919x1081_odd",
+      "width": 1919,
+      "height": 1081,
+      "pattern": "standard",
+      "seed": 7,
+      "per_config": {
+        "A": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2074439
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2074439
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2074439
+            }
+          }
+        },
+        "V": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2074439
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2074439
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2074439
+            }
+          }
+        },
+        "S": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2074439
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2074439
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2074439
+            }
+          }
+        },
+        "VS": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2074439
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2074439
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2074439
+            }
+          }
+        },
+        "F": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2074439
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2074439
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2074439
+            }
+          }
+        }
+      },
+      "bit_exact": true,
+      "backends_mutual_bit_exact": true,
+      "F_edges_vs_A": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "mismatch": 0,
+        "compared": 2074439
+      },
+      "F_blur_vs_A": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "mismatch": 0,
+        "compared": 2074439
+      },
+      "pass": true
+    },
+    {
+      "resolution": "1088x1087_vtail",
+      "width": 1088,
+      "height": 1087,
+      "pattern": "standard",
+      "seed": 7,
+      "per_config": {
+        "A": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 1182656
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 1182656
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 1182656
+            }
+          }
+        },
+        "V": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 1182656
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 1182656
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 1182656
+            }
+          }
+        },
+        "S": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 1182656
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 1182656
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 1182656
+            }
+          }
+        },
+        "VS": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 1182656
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 1182656
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 1182656
+            }
+          }
+        },
+        "F": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 1182656
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 1182656
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 1182656
+            }
+          }
+        }
+      },
+      "bit_exact": true,
+      "backends_mutual_bit_exact": true,
+      "F_edges_vs_A": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "mismatch": 0,
+        "compared": 1182656
+      },
+      "F_blur_vs_A": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "mismatch": 0,
+        "compared": 1182656
+      },
+      "pass": true
+    },
+    {
+      "resolution": "641x481_odd",
+      "width": 641,
+      "height": 481,
+      "pattern": "standard",
+      "seed": 7,
+      "per_config": {
+        "A": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 308321
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 308321
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 308321
+            }
+          }
+        },
+        "V": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 308321
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 308321
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 308321
+            }
+          }
+        },
+        "S": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 308321
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 308321
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 308321
+            }
+          }
+        },
+        "VS": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 308321
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 308321
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 308321
+            }
+          }
+        },
+        "F": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 308321
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 308321
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 308321
+            }
+          }
+        }
+      },
+      "bit_exact": true,
+      "backends_mutual_bit_exact": true,
+      "F_edges_vs_A": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "mismatch": 0,
+        "compared": 308321
+      },
+      "F_blur_vs_A": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "mismatch": 0,
+        "compared": 308321
+      },
+      "pass": true
+    },
+    {
+      "resolution": "129x65_tail",
+      "width": 129,
+      "height": 65,
+      "pattern": "highfreq",
+      "seed": 11,
+      "per_config": {
+        "A": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8385
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8385
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8385
+            }
+          }
+        },
+        "V": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8385
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8385
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8385
+            }
+          }
+        },
+        "S": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8385
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8385
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8385
+            }
+          }
+        },
+        "VS": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8385
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8385
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8385
+            }
+          }
+        },
+        "F": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8385
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8385
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8385
+            }
+          }
+        }
+      },
+      "bit_exact": true,
+      "backends_mutual_bit_exact": true,
+      "F_edges_vs_A": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "mismatch": 0,
+        "compared": 8385
+      },
+      "F_blur_vs_A": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "mismatch": 0,
+        "compared": 8385
+      },
+      "pass": true
+    },
+    {
+      "resolution": "7x9_tiny_halo",
+      "width": 7,
+      "height": 9,
+      "pattern": "standard",
+      "seed": 7,
+      "per_config": {
+        "A": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 63
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 63
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 63
+            }
+          }
+        },
+        "V": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 63
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 63
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 63
+            }
+          }
+        },
+        "S": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 63
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 63
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 63
+            }
+          }
+        },
+        "VS": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 63
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 63
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 63
+            }
+          }
+        },
+        "F": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 63
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 63
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 63
+            }
+          }
+        }
+      },
+      "bit_exact": true,
+      "backends_mutual_bit_exact": true,
+      "F_edges_vs_A": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "mismatch": 0,
+        "compared": 63
+      },
+      "F_blur_vs_A": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "mismatch": 0,
+        "compared": 63
+      },
+      "pass": true
+    },
+    {
+      "resolution": "7x9_random",
+      "width": 7,
+      "height": 9,
+      "pattern": "random",
+      "seed": 23,
+      "per_config": {
+        "A": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 63
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 63
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 63
+            }
+          }
+        },
+        "V": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 63
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 63
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 63
+            }
+          }
+        },
+        "S": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 63
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 63
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 63
+            }
+          }
+        },
+        "VS": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 63
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 63
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 63
+            }
+          }
+        },
+        "F": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 63
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 63
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 63
+            }
+          }
+        }
+      },
+      "bit_exact": true,
+      "backends_mutual_bit_exact": true,
+      "F_edges_vs_A": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "mismatch": 0,
+        "compared": 63
+      },
+      "F_blur_vs_A": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "mismatch": 0,
+        "compared": 63
+      },
+      "pass": true
+    },
+    {
+      "resolution": "641x481_boundary",
+      "width": 641,
+      "height": 481,
+      "pattern": "boundary",
+      "seed": 5,
+      "per_config": {
+        "A": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 308321
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 308321
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 308321
+            }
+          }
+        },
+        "V": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 308321
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 308321
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 308321
+            }
+          }
+        },
+        "S": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 308321
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 308321
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 308321
+            }
+          }
+        },
+        "VS": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 308321
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 308321
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 308321
+            }
+          }
+        },
+        "F": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 308321
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 308321
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 308321
+            }
+          }
+        }
+      },
+      "bit_exact": true,
+      "backends_mutual_bit_exact": true,
+      "F_edges_vs_A": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "mismatch": 0,
+        "compared": 308321
+      },
+      "F_blur_vs_A": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "mismatch": 0,
+        "compared": 308321
+      },
+      "pass": true
+    },
+    {
+      "resolution": "1919x1081_random",
+      "width": 1919,
+      "height": 1081,
+      "pattern": "random",
+      "seed": 37,
+      "per_config": {
+        "A": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2074439
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2074439
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2074439
+            }
+          }
+        },
+        "V": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2074439
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2074439
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2074439
+            }
+          }
+        },
+        "S": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2074439
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2074439
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2074439
+            }
+          }
+        },
+        "VS": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2074439
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2074439
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2074439
+            }
+          }
+        },
+        "F": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2074439
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2074439
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 2074439
+            }
+          }
+        }
+      },
+      "bit_exact": true,
+      "backends_mutual_bit_exact": true,
+      "F_edges_vs_A": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "mismatch": 0,
+        "compared": 2074439
+      },
+      "F_blur_vs_A": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "mismatch": 0,
+        "compared": 2074439
+      },
+      "pass": true
+    },
+    {
+      "resolution": "129x65_highfreq",
+      "width": 129,
+      "height": 65,
+      "pattern": "highfreq",
+      "seed": 13,
+      "per_config": {
+        "A": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8385
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8385
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8385
+            }
+          }
+        },
+        "V": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8385
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8385
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8385
+            }
+          }
+        },
+        "S": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8385
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8385
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8385
+            }
+          }
+        },
+        "VS": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8385
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8385
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8385
+            }
+          }
+        },
+        "F": {
+          "vs_cpu_ref": {
+            "gray": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8385
+            },
+            "blur": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8385
+            },
+            "edge": {
+              "max_abs": 0.0,
+              "mean_abs": 0.0,
+              "mismatch": 0,
+              "compared": 8385
+            }
+          }
+        }
+      },
+      "bit_exact": true,
+      "backends_mutual_bit_exact": true,
+      "F_edges_vs_A": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "mismatch": 0,
+        "compared": 8385
+      },
+      "F_blur_vs_A": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "mismatch": 0,
+        "compared": 8385
+      },
+      "pass": true
+    }
+  ],
+  "all_pass": true,
+  "criterion": "每个配置的 gray/blur/edge(uint8) 对独立 CPU 数学参考逐位一致；V/S/VS 与 A 的全部 uint8 输出逐位一致；F 的 edges 与 A 逐位一致、F 内部 blur(untimed 调试核) 与 A 逐位一致。float32 中间量 tmp 不参与逐位判据（kernel/CPU 累加顺序不同）。",
+  "note": "F 计时核 edges-only：不写回 blur 全局缓冲；blur 仅由独立 untimed 调试核 k_fused_vs_dbg 写出后校验，故属'blur 可观察(调试)'但'计时不可观察'。"
+}

@@ -1,0 +1,25 @@
+{
+  "ksize": 5,
+  "sigma": 1.4,
+  "compilation": [
+    "-arch=compute_89"
+  ],
+  "default_fma": true,
+  "modes": [
+    "original",
+    "gray_h_only",
+    "vertical_sobel_only",
+    "combined"
+  ],
+  "rounds": 8,
+  "compute_iterations_per_batch": 64,
+  "wall_samples_per_round": 16,
+  "warmup_per_mode": 100,
+  "inputs_per_benchmark_resolution": 4,
+  "seed_base": 20261223,
+  "compute_chain_event_ms": "CUDA event elapsed from before gray/fused-gray-H to after Sobel, divided by 64 serial chain executions; inputs resident on GPU; same single stream and intermediate buffers; no H2D/D2H/codecs; includes any device idle gaps between host launches",
+  "transfer_wall_ms": "host clock for one frame: np.copyto to pinned input + H2D + full chain + D2H to pinned output + stream synchronize; no codecs; no stage events",
+  "statistics": "compute: median of 8 per-round batch means; wall: median of 8 per-round sample medians; ranges are across round summaries; balanced cyclic order",
+  "input": "four fixed random uint8 BGR frames per benchmark resolution; independent of historical video inputs",
+  "validation": "gray/tmp/blur/edge exact comparison against original GPU chain on each tested input; no new independent CPU oracle"
+}

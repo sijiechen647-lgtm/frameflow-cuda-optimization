@@ -1,0 +1,3 @@
+numpy==2.4.6
+cupy-cuda12x==13.6.0
+opencv-python==4.13.0.92

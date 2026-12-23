@@ -35,6 +35,13 @@ struct Options {
     bool debug_sync = false;
     bool validate = false;
     bool benchmark = false;
+    bool pinned_host = false;
+    // Non-timed validation: path for per-frame lossless output hashes.
+    // Empty disables hashing (the normal, timed case).
+    std::string hash_out;
+    int block_x = 16;
+    int block_y = 16;
+    bool double_buffer = false;
 };
 
 // GPU/OpenCV agreement tolerance, mean absolute error on an 8-bit scale.
@@ -68,7 +75,7 @@ void print_usage() {
         "  --input <path>    source video (required)\n"
         "  --output <path>   destination video; omit to skip encoding\n"
         "  --frames N        process only the first N frames\n"
-        "  --kernel V        blur variant: naive | separable | shared\n"
+        "  --kernel V        blur variant: naive | separable | shared | fused\n"
         "  --ksize N         Gaussian kernel size, odd (default 5)\n"
         "  --sigma S         Gaussian sigma (default 1.4)\n"
         "  --warmup N        untimed warmup iterations before measuring\n"
@@ -82,6 +89,12 @@ void print_usage() {
         "                    results/benchmarks.csv, then exit\n"
         "  --debug-sync      synchronize after every kernel launch (slower;\n"
         "                    attributes a fault to the launch that caused it)\n"
+        "  --pinned-host     use CUDA page-locked staging buffers for H2D/D2H\n"
+        "  --hash-out <path> write one lossless FNV-1a hash per output frame at\n"
+        "                    the emit point (before encoding). Non-timed validation\n"
+        "                    only; leaves the timed path untouched when omitted.\n"
+        "  --block X Y       CUDA block shape, default 16 16\n"
+        "  --double-buffer   overlap two asynchronous GPU frame slots\n"
         "  --help            show this message\n");
 }
 
@@ -121,7 +134,7 @@ bool parse_args(int argc, char** argv, Options& opt, std::string& err) {
             std::string v;
             if (!value_for("--kernel", v)) return false;
             if (!frameflow::parse_variant(v, opt.variant)) {
-                err = "--kernel expects naive, separable or shared; got '" + v + "'";
+                err = "--kernel expects naive, separable, shared or fused; got '" + v + "'";
                 return false;
             }
         } else if (arg == "--save-frames") {
@@ -134,6 +147,29 @@ bool parse_args(int argc, char** argv, Options& opt, std::string& err) {
             opt.benchmark = true;
         } else if (arg == "--debug-sync") {
             opt.debug_sync = true;
+        } else if (arg == "--pinned-host") {
+            opt.pinned_host = true;
+        } else if (arg == "--hash-out") {
+            if (!value_for("--hash-out", opt.hash_out)) return false;
+        } else if (arg == "--double-buffer") {
+            opt.double_buffer = true;
+        } else if (arg == "--block") {
+            if (i + 2 >= argc) {
+                err = "--block expects X Y";
+                return false;
+            }
+            try {
+                opt.block_x = std::stoi(argv[++i]);
+                opt.block_y = std::stoi(argv[++i]);
+            } catch (const std::exception&) {
+                err = "--block expects integer X Y";
+                return false;
+            }
+            if (opt.block_x <= 0 || opt.block_y <= 0 || opt.block_x * opt.block_y > 1024 ||
+                (opt.block_x * opt.block_y) % 32 != 0) {
+                err = "--block must be positive, <=1024 threads, and warp-aligned";
+                return false;
+            }
         } else if (arg == "--ksize") {
             if (!int_value("--ksize", opt.ksize)) return false;
             if (opt.ksize <= 0 || opt.ksize % 2 == 0) {
@@ -221,6 +257,44 @@ void print_fps_line(const char* label, double ms, const char* note) {
                 ms > 0.0 ? 1000.0 / ms : 0.0, note);
 }
 
+// ---- Lossless per-frame output hashing (non-timed validation only) --------
+//
+// FNV-1a over the raw edge-map bytes, mixed with the frame index so a
+// reordered or duplicated stream cannot pass. Written at the emit point,
+// immediately before encoding. Enabled only by --hash-out, so the timed
+// runs do not pay for it and the two concerns stay fully separated.
+std::uint64_t frame_hash(const cv::Mat& m, long long index) {
+    std::uint64_t h = 1469598103934665603ULL;  // FNV-1a 64-bit offset basis
+    const auto mix = [&h](unsigned char b) {
+        h ^= static_cast<std::uint64_t>(b);
+        h *= 1099511628211ULL;                  // FNV-1a 64-bit prime
+    };
+    const unsigned char* p = m.data;
+    const std::size_t n = m.total() * m.elemSize();
+    for (std::size_t i = 0; i < n; ++i) mix(p[i]);
+    for (int b = 0; b < 8; ++b) {
+        mix(static_cast<unsigned char>((static_cast<unsigned long long>(index) >> (8 * b)) & 0xFF));
+    }
+    return h;
+}
+
+FILE* open_hash_file(const std::string& path) {
+    if (path.empty()) return nullptr;
+    FILE* f = std::fopen(path.c_str(), "w");
+    if (!f) throw std::runtime_error("could not open hash output: " + path);
+    return f;
+}
+
+void write_hash_line(FILE* f, const cv::Mat& m, long long index) {
+    if (!f) return;
+    std::fprintf(f, "%lld,%016llx\n", index,
+                 static_cast<unsigned long long>(frame_hash(m, index)));
+}
+
+void close_hash_file(FILE* f) {
+    if (f) std::fclose(f);
+}
+
 // Runs the CPU baseline alongside the GPU and reports per-stage agreement.
 //
 // Per-stage rather than final-only: an error in grayscale propagates through
@@ -234,10 +308,11 @@ int run_validate(const Options& opt) {
     // the launch that caused it. This makes the GPU timings below unsuitable
     // as benchmark figures, which is stated where they are printed.
     frameflow::set_debug_sync(true);
+    frameflow::set_block_shape(opt.block_x, opt.block_y);
     print_header(info, opt);
 
     frameflow::GpuPipeline pipeline(info.width, info.height, opt.ksize, opt.sigma,
-                                    opt.variant);
+                                    opt.variant, opt.pinned_host);
     frameflow::CpuBaseline cpu(opt.ksize, opt.sigma);
     frameflow::NppBaseline npp(info.width, info.height, opt.ksize, opt.sigma);
 
@@ -394,10 +469,58 @@ int main(int argc, char** argv) {
 
         frameflow::VideoReader reader(opt.input);
         const frameflow::VideoInfo& info = reader.info();
+        frameflow::set_block_shape(opt.block_x, opt.block_y);
         print_header(info, opt);
 
+        if (opt.double_buffer) {
+            frameflow::DoubleBufferedPipeline pipeline(info.width, info.height, opt.ksize,
+                                                       opt.sigma, opt.variant);
+            std::unique_ptr<frameflow::VideoWriter> writer;
+            if (!opt.output.empty()) writer = std::make_unique<frameflow::VideoWriter>(
+                opt.output, info.width, info.height, info.fps);
+            cv::Mat frame, result;
+            if (!reader.read(frame)) throw std::runtime_error("no frames decoded");
+            for (int i = 0; i < opt.warmup; ++i) {
+                const int slot = pipeline.submit(frame); pipeline.wait(slot, result);
+            }
+            FILE* hf = open_hash_file(opt.hash_out);
+            const auto t0 = std::chrono::steady_clock::now();
+            long long count = 0;
+            int pending_slot = -1;
+            do {
+                const int slot = pipeline.submit(frame);
+                if (pending_slot >= 0) {
+                    pipeline.wait(pending_slot, result);
+                    // Emit point: raw edge map, immediately before encoding.
+                    write_hash_line(hf, result, count);
+                    if (writer) writer->write(result);
+                    ++count;
+                }
+                pending_slot = slot;
+                if (opt.frames > 0 && count + 1 >= opt.frames) break;
+            } while (reader.read(frame));
+            if (pending_slot >= 0) {
+                pipeline.wait(pending_slot, result);
+                write_hash_line(hf, result, count);  // final drain
+                if (writer) writer->write(result);
+                ++count;
+            }
+            const auto t1 = std::chrono::steady_clock::now();
+            const double ms = std::chrono::duration<double, std::milli>(t1 - t0).count();
+            close_hash_file(hf);
+            std::printf("\nDouble-buffer end-to-end: %.3f ms/frame (%0.1f fps), %lld frames\n",
+                        ms / static_cast<double>(count),
+                        1000.0 * static_cast<double>(count) / ms, count);
+            // Uniform timing line: t0 is after warmup, t1 is after the final
+            // drain, no encoding -- identical window for all three paths.
+            std::printf("LONGRUN frames=%lld elapsed_ms=%.6f fps=%.6f\n",
+                        count, ms,
+                        ms > 0.0 ? 1000.0 * static_cast<double>(count) / ms : 0.0);
+            return EXIT_SUCCESS;
+        }
+
         frameflow::GpuPipeline pipeline(info.width, info.height, opt.ksize, opt.sigma,
-                                    opt.variant);
+                                    opt.variant, opt.pinned_host);
 
         std::unique_ptr<frameflow::VideoWriter> writer;
         if (!opt.output.empty()) {
@@ -424,6 +547,7 @@ int main(int argc, char** argv) {
             pipeline.process(frame, result, one);
         }
 
+        FILE* hf = open_hash_file(opt.hash_out);
         // t0 starts AFTER warmup. Starting it before would fold context
         // creation and clock ramp-up into end-to-end time, which at small
         // --frames values dominates the figure it is supposed to report.
@@ -432,6 +556,8 @@ int main(int argc, char** argv) {
         do {
             pipeline.process(frame, result, one);
             total.accumulate(one);
+            // Emit point: raw edge map, immediately before encoding.
+            write_hash_line(hf, result, processed);
 
             if (opt.save_frames && processed == 0) {
                 cv::Mat gray, blurred;
@@ -463,6 +589,15 @@ int main(int argc, char** argv) {
 
         const auto t1 = std::chrono::steady_clock::now();
         const double elapsed_ms = std::chrono::duration<double, std::milli>(t1 - t0).count();
+        close_hash_file(hf);
+
+        // Uniform timing line: t0 is after warmup, t1 is after the last frame,
+        // no encoding -- identical window for all three paths.
+        std::printf("LONGRUN frames=%lld elapsed_ms=%.6f fps=%.6f\n",
+                    processed, elapsed_ms,
+                    elapsed_ms > 0.0
+                        ? 1000.0 * static_cast<double>(processed) / elapsed_ms
+                        : 0.0);
 
         total.divide(static_cast<double>(processed));
         const double end_to_end_ms = elapsed_ms / static_cast<double>(processed);

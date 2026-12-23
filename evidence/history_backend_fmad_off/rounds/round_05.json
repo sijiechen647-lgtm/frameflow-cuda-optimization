@@ -1,0 +1,235 @@
+{
+  "round": 5,
+  "order": [
+    "F",
+    "A",
+    "V",
+    "S",
+    "VS"
+  ],
+  "warmup": 30,
+  "frames_per_variant": 16,
+  "block": [
+    16,
+    16
+  ],
+  "ksize": 5,
+  "sigma": 1.4,
+  "timing_note": "batch CUDA events: N frames enqueued in one stream, one synchronize; per-frame event deltas recorded; full_wall_ms = batch wall / N. NO video decode/encode.",
+  "results": {
+    "1920x1080": {
+      "A": {
+        "frontend_event_ms": {
+          "per_round_median": 0.126863993704319
+        },
+        "vertical_event_ms": {
+          "per_round_median": 0.07174400240182877
+        },
+        "sobel_event_ms": {
+          "per_round_median": 0.0902240015566349
+        },
+        "backend_event_ms": {
+          "per_round_median": 0.1619199961423874
+        },
+        "full_event_ms": {
+          "per_round_median": 1.116047978401184
+        },
+        "full_wall_ms": {
+          "per_round_median": 1.22388124873396
+        },
+        "batch_wall_ms": 19.58209997974336
+      },
+      "V": {
+        "frontend_event_ms": {
+          "per_round_median": 0.12748799473047256
+        },
+        "vertical_event_ms": {
+          "per_round_median": 0.047600001096725464
+        },
+        "sobel_event_ms": {
+          "per_round_median": 0.09416000172495842
+        },
+        "backend_event_ms": {
+          "per_round_median": 0.1411999985575676
+        },
+        "full_event_ms": {
+          "per_round_median": 1.1745440363883972
+        },
+        "full_wall_ms": {
+          "per_round_median": 1.5009875005489448
+        },
+        "batch_wall_ms": 24.015800008783117
+      },
+      "S": {
+        "frontend_event_ms": {
+          "per_round_median": 0.118112001568079
+        },
+        "vertical_event_ms": {
+          "per_round_median": 0.06761600077152252
+        },
+        "sobel_event_ms": {
+          "per_round_median": 0.057360000908374786
+        },
+        "backend_event_ms": {
+          "per_round_median": 0.12495999783277512
+        },
+        "full_event_ms": {
+          "per_round_median": 1.074720025062561
+        },
+        "full_wall_ms": {
+          "per_round_median": 1.1461374997452367
+        },
+        "batch_wall_ms": 18.338199995923787
+      },
+      "VS": {
+        "frontend_event_ms": {
+          "per_round_median": 0.12095999717712402
+        },
+        "vertical_event_ms": {
+          "per_round_median": 0.045104000717401505
+        },
+        "sobel_event_ms": {
+          "per_round_median": 0.05936000123620033
+        },
+        "backend_event_ms": {
+          "per_round_median": 0.10449599847197533
+        },
+        "full_event_ms": {
+          "per_round_median": 0.9605439901351929
+        },
+        "full_wall_ms": {
+          "per_round_median": 1.0588812492642319
+        },
+        "batch_wall_ms": 16.94209998822771
+      },
+      "F": {
+        "frontend_event_ms": {
+          "per_round_median": 0.12187200039625168
+        },
+        "vertical_event_ms": {
+          "per_round_median": 0.19249600172042847
+        },
+        "sobel_event_ms": {
+          "per_round_median": 0.002687999978661537
+        },
+        "backend_event_ms": {
+          "per_round_median": 0.19516800343990326
+        },
+        "full_event_ms": {
+          "per_round_median": 1.050719976425171
+        },
+        "full_wall_ms": {
+          "per_round_median": 1.0808937513502315
+        },
+        "batch_wall_ms": 17.294300021603703
+      }
+    },
+    "3840x2160": {
+      "A": {
+        "frontend_event_ms": {
+          "per_round_median": 0.5746719837188721
+        },
+        "vertical_event_ms": {
+          "per_round_median": 0.4105120003223419
+        },
+        "sobel_event_ms": {
+          "per_round_median": 0.43300800025463104
+        },
+        "backend_event_ms": {
+          "per_round_median": 0.8421280086040497
+        },
+        "full_event_ms": {
+          "per_round_median": 4.565007925033569
+        },
+        "full_wall_ms": {
+          "per_round_median": 4.686193749876111
+        },
+        "batch_wall_ms": 74.97909999801777
+      },
+      "V": {
+        "frontend_event_ms": {
+          "per_round_median": 0.549919992685318
+        },
+        "vertical_event_ms": {
+          "per_round_median": 0.291920006275177
+        },
+        "sobel_event_ms": {
+          "per_round_median": 0.4252000004053116
+        },
+        "backend_event_ms": {
+          "per_round_median": 0.7175999879837036
+        },
+        "full_event_ms": {
+          "per_round_median": 4.076575994491577
+        },
+        "full_wall_ms": {
+          "per_round_median": 4.174662499281112
+        },
+        "batch_wall_ms": 66.7945999884978
+      },
+      "S": {
+        "frontend_event_ms": {
+          "per_round_median": 0.5697759985923767
+        },
+        "vertical_event_ms": {
+          "per_round_median": 0.4083999991416931
+        },
+        "sobel_event_ms": {
+          "per_round_median": 0.28201599419116974
+        },
+        "backend_event_ms": {
+          "per_round_median": 0.6907840073108673
+        },
+        "full_event_ms": {
+          "per_round_median": 4.142384052276611
+        },
+        "full_wall_ms": {
+          "per_round_median": 4.295000000638538
+        },
+        "batch_wall_ms": 68.72000001021661
+      },
+      "VS": {
+        "frontend_event_ms": {
+          "per_round_median": 0.5687359869480133
+        },
+        "vertical_event_ms": {
+          "per_round_median": 0.2914399951696396
+        },
+        "sobel_event_ms": {
+          "per_round_median": 0.27480000257492065
+        },
+        "backend_event_ms": {
+          "per_round_median": 0.5660160183906555
+        },
+        "full_event_ms": {
+          "per_round_median": 4.3879358768463135
+        },
+        "full_wall_ms": {
+          "per_round_median": 4.538731251159334
+        },
+        "batch_wall_ms": 72.61970001854934
+      },
+      "F": {
+        "frontend_event_ms": {
+          "per_round_median": 0.5537919998168945
+        },
+        "vertical_event_ms": {
+          "per_round_median": 0.9786399900913239
+        },
+        "sobel_event_ms": {
+          "per_round_median": 0.002816000021994114
+        },
+        "backend_event_ms": {
+          "per_round_median": 0.981440007686615
+        },
+        "full_event_ms": {
+          "per_round_median": 4.558143854141235
+        },
+        "full_wall_ms": {
+          "per_round_median": 4.756831249324023
+        },
+        "batch_wall_ms": 76.10929998918436
+      }
+    }
+  }
+}

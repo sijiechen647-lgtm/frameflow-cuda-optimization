@@ -33,7 +33,8 @@ const Resolution kResolutions[] = {
     {3840, 2160, "3840x2160"},
 };
 
-const Variant kVariants[] = {Variant::Naive, Variant::Separable, Variant::Shared};
+const Variant kVariants[] = {Variant::Naive, Variant::Separable, Variant::Shared,
+                             Variant::Fused};
 
 // The median, not the mean. A single frame delayed by an OS scheduling hiccup
 // or a driver housekeeping pass shifts a mean noticeably while leaving the

@@ -13,6 +13,8 @@ enum class Variant {
     Naive,      // direct 2D convolution, every tap from global memory
     Separable,  // two 1D passes: 2K taps instead of K*K
     Shared,     // separable + shared-memory tiling with halo regions
+    Fused,      // fused BGR->grayscale and horizontal blur, then shared vertical blur
+    FusedSobel, // grayscale -> separable Gaussian -> Sobel in one kernel
 };
 
 const char* variant_name(Variant v);
@@ -27,6 +29,7 @@ bool parse_variant(const std::string& s, Variant& out);
 // no CUDA include path. See cuda_check.h for what the mode actually changes.
 void set_debug_sync(bool enabled);
 bool debug_sync();
+void set_block_shape(int x, int y);
 
 // Per-frame GPU timings in milliseconds, from cudaEvent records. A host timer
 // around an asynchronous launch would measure the launch call, not the kernel.
@@ -55,7 +58,8 @@ class GpuPipeline {
 public:
     // ksize must be positive and odd. sigma <= 0 selects OpenCV's default
     // sigma-from-ksize rule so the two implementations still agree.
-    GpuPipeline(int width, int height, int ksize, double sigma, Variant variant);
+    GpuPipeline(int width, int height, int ksize, double sigma, Variant variant,
+                bool pinned_host = false);
     ~GpuPipeline();
 
     GpuPipeline(const GpuPipeline&) = delete;
@@ -86,6 +90,10 @@ private:
     double sigma_ = 1.4;
     Variant variant_ = Variant::Naive;
 
+    bool pinned_host_ = false;
+    uint8_t* h_bgr_pinned_ = nullptr;
+    uint8_t* h_edges_pinned_ = nullptr;
+
     uint8_t* d_bgr_ = nullptr;    // width*height*3
     uint8_t* d_gray_ = nullptr;   // width*height
     uint8_t* d_blur_ = nullptr;   // width*height
@@ -100,6 +108,36 @@ private:
 
     // Reused across frames; creating events per frame is a measurable cost.
     void* ev_[6] = {nullptr, nullptr, nullptr, nullptr, nullptr, nullptr};
+};
+
+class DoubleBufferedPipeline {
+public:
+    DoubleBufferedPipeline(int width, int height, int ksize, double sigma, Variant variant);
+    ~DoubleBufferedPipeline();
+    DoubleBufferedPipeline(const DoubleBufferedPipeline&) = delete;
+    int submit(const cv::Mat& bgr);
+    void wait(int slot, cv::Mat& out);
+    int width() const { return width_; }
+    int height() const { return height_; }
+private:
+    struct Slot {
+        uint8_t* h_in = nullptr;
+        uint8_t* h_out = nullptr;
+        uint8_t* d_bgr = nullptr;
+        uint8_t* d_gray = nullptr;
+        uint8_t* d_blur = nullptr;
+        uint8_t* d_edges = nullptr;
+        float* d_tmp = nullptr;
+        void* stream = nullptr;
+        void* done = nullptr;
+        bool busy = false;
+    };
+    int width_, height_, ksize_;
+    double sigma_;
+    Variant variant_;
+    int next_ = 0;
+    Slot slots_[2];
+    void release() noexcept;
 };
 
 }  // namespace frameflow

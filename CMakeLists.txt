@@ -89,5 +89,32 @@ if(WIN32)
   endforeach()
 endif()
 
+# ---- A/B/C first-stage experiment (additive; leaves frameflow CLI intact) ---
+# OFF by default so the normal build is unchanged. Enable with
+#   -DFRAMEFLOW_BUILD_ABC_EXPERIMENT=ON
+# in an environment where nvcc can run (nvcc invokes reg.exe for MSVC
+# detection, which this sandbox blocks). The measurements in
+# outputs/abc_experiment were produced by scripts/abc_experiment.py, which
+# compiles the same device code with NVRTC and loads PTX through the driver.
+option(FRAMEFLOW_BUILD_ABC_EXPERIMENT "Build the native A/B/C experiment executable" OFF)
+if(FRAMEFLOW_BUILD_ABC_EXPERIMENT)
+  add_executable(abc_experiment
+    src/abc_experiment.cu
+    src/kernels.cu
+  )
+  target_include_directories(abc_experiment PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+  )
+  target_link_libraries(abc_experiment PRIVATE CUDA::cudart)
+  set_target_properties(abc_experiment PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}
+  )
+  if(MSVC)
+    target_compile_options(abc_experiment PRIVATE
+      $<$<COMPILE_LANGUAGE:CUDA>:-Xcompiler=/W3>
+    )
+  endif()
+endif()
+
 message(STATUS "FrameFlow: OpenCV ${OpenCV_VERSION} from ${OpenCV_DIR}")
 message(STATUS "FrameFlow: CUDA architectures ${CMAKE_CUDA_ARCHITECTURES}")

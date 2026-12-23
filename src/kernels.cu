@@ -136,6 +136,94 @@ __global__ void bgrToGrayscale(const uint8_t* __restrict__ bgr,
     gray[y * width + x] = to_u8(kWeightB * b + kWeightG * g + kWeightR * r);
 }
 
+// Fused BGR -> grayscale -> horizontal blur. The grayscale value is computed
+// in registers for each tap, so the intermediate grayscale image is never
+// written to or read from global memory in this path.
+__global__ void fusedGrayHorizontal(const uint8_t* __restrict__ bgr,
+                                    uint8_t* __restrict__ gray_dst,
+                                    float* __restrict__ dst,
+                                    int ksize, int width, int height) {
+    const int x = blockIdx.x * blockDim.x + threadIdx.x;
+    const int y = blockIdx.y * blockDim.y + threadIdx.y;
+    if (x >= width || y >= height) return;
+
+    const int radius = ksize / 2;
+    const int row = y * width;
+    const int centre_src = (row + x) * 3;
+    const float centre_gray = kWeightB * static_cast<float>(bgr[centre_src + 0]) +
+                              kWeightG * static_cast<float>(bgr[centre_src + 1]) +
+                              kWeightR * static_cast<float>(bgr[centre_src + 2]);
+    gray_dst[row + x] = to_u8(centre_gray);
+    float acc = 0.0f;
+    for (int k = -radius; k <= radius; ++k) {
+        const int sx = reflect101(x + k, width);
+        const int src = (row + sx) * 3;
+        const float gray_f = kWeightB * static_cast<float>(bgr[src + 0]) +
+                             kWeightG * static_cast<float>(bgr[src + 1]) +
+                             kWeightR * static_cast<float>(bgr[src + 2]);
+        // Match the unfused pipeline's uint8 grayscale store before blur.
+        const float gray = static_cast<float>(to_u8(gray_f));
+        acc += c_weights1d[k + radius] * gray;
+    }
+    dst[row + x] = acc;
+}
+
+// ---- Variant C: fused grayscale + horizontal Gaussian, collaborative shared
+// load with halo -----------------------------------------------------------
+// Each block stages a [blockDim.y][blockDim.x + 2*radius] tile of grayscale
+// values (uint8-derived, held as float) in __shared__. Threads cooperate over
+// the tile width with a grid-stride loop, so the halo columns are loaded by
+// the same loop as the interior and no thread can leave a gap. After a block
+// barrier the horizontal taps read exclusively from on-chip memory.
+//
+// SEMANTIC IDENTITY WITH A AND B. The grayscale value used for every tap is
+// to_u8(BT.601(bgr)), exactly as in launch_bgr_to_grayscale (A) and in
+// fusedGrayHorizontal (B): the unfused pipeline quantizes grayscale to uint8
+// before blurring, so this kernel must do the same or the float intermediate
+// would disagree by more than rounding. The accumulation order is also the
+// same (k = 0 .. ksize-1), which makes the three float intermediates
+// bit-identical rather than merely close.
+__global__ void fusedGrayHorizontalShared(const uint8_t* __restrict__ bgr,
+                                          uint8_t* __restrict__ gray_dst,
+                                          float* __restrict__ dst,
+                                          int ksize, int width, int height) {
+    extern __shared__ float tile[];
+
+    const int radius = ksize / 2;
+    const int tileW = blockDim.x + 2 * radius;
+    const int x0 = blockIdx.x * blockDim.x;
+    const int y = blockIdx.y * blockDim.y + threadIdx.y;
+
+    if (y < height) {
+        const int row = y * width;
+        for (int i = threadIdx.x; i < tileW; i += blockDim.x) {
+            const int sx = reflect101(x0 - radius + i, width);
+            const int src = (row + sx) * 3;
+            const float gray_f = kWeightB * static_cast<float>(bgr[src + 0]) +
+                                 kWeightG * static_cast<float>(bgr[src + 1]) +
+                                 kWeightR * static_cast<float>(bgr[src + 2]);
+            // Quantize exactly as the standalone grayscale kernel does.
+            tile[threadIdx.y * tileW + i] = static_cast<float>(to_u8(gray_f));
+        }
+    }
+    // Mandatory: thread tx reads tile columns written by other threads.
+    __syncthreads();
+
+    const int x = x0 + threadIdx.x;
+    if (x >= width || y >= height) return;
+
+    const int base = threadIdx.y * tileW + threadIdx.x;
+    // Grayscale side output must match A and B bit-for-bit. The value at the
+    // centre tap is the quantized grayscale of this pixel.
+    gray_dst[y * width + x] = static_cast<uint8_t>(tile[base + radius]);
+
+    float acc = 0.0f;
+    for (int k = 0; k < ksize; ++k) {
+        acc += c_weights1d[k] * tile[base + k];
+    }
+    dst[y * width + x] = acc;
+}
+
 // Direct 2D convolution: every tap from global memory, 25 loads per output
 // pixel at 5x5, with heavy overlap between neighbouring threads.
 // Traffic analysis in docs/OPTIMIZATION.md.
@@ -360,26 +448,72 @@ __global__ void sobelNaive(const uint8_t* __restrict__ src,
 
 // 16x16 = 256 threads: a multiple of the warp size, small enough to keep
 // several blocks resident per SM.
-constexpr int kBlockX = 16;
-constexpr int kBlockY = 16;
+int gBlockX = 16;
+int gBlockY = 16;
+
+inline dim3 block_shape() { return dim3(static_cast<unsigned>(gBlockX),
+                                        static_cast<unsigned>(gBlockY)); }
 
 inline dim3 grid_for(int width, int height) {
-    return dim3(static_cast<unsigned>((width + kBlockX - 1) / kBlockX),
-                static_cast<unsigned>((height + kBlockY - 1) / kBlockY));
+    return dim3(static_cast<unsigned>((width + gBlockX - 1) / gBlockX),
+                static_cast<unsigned>((height + gBlockY - 1) / gBlockY));
 }
 
 }  // namespace
 
+void set_kernel_block_shape(int x, int y) {
+    if (x <= 0 || y <= 0 || x * y > 1024 || (x * y) % 32 != 0) {
+        throw std::runtime_error("block shape must be positive, <=1024 threads, and warp-aligned");
+    }
+    gBlockX = x;
+    gBlockY = y;
+}
+
 void launch_bgr_to_grayscale(const uint8_t* d_bgr, uint8_t* d_gray,
                              int width, int height, cudaStream_t stream) {
-    bgrToGrayscale<<<grid_for(width, height), dim3(kBlockX, kBlockY), 0, stream>>>(
+    bgrToGrayscale<<<grid_for(width, height), block_shape(), 0, stream>>>(
         d_bgr, d_gray, width, height);
     CUDA_CHECK_KERNEL("bgrToGrayscale");
 }
 
+void launch_fused_gray_horizontal(const uint8_t* d_bgr, uint8_t* d_gray, float* d_tmp,
+                                  int ksize, int width, int height, cudaStream_t stream) {
+    fusedGrayHorizontal<<<grid_for(width, height), block_shape(), 0, stream>>>(
+        d_bgr, d_gray, d_tmp, ksize, width, height);
+    CUDA_CHECK_KERNEL("fusedGrayHorizontal");
+}
+
+// Variant A: only the horizontal shared pass; grayscale is already in d_src.
+void launch_gaussian_blur_horizontal_shared(const uint8_t* d_src, float* d_dst,
+                                            int ksize, int width, int height,
+                                            cudaStream_t stream) {
+    const dim3 grid = grid_for(width, height);
+    const dim3 block = block_shape();
+    const int radius = ksize / 2;
+    const size_t bytes = static_cast<size_t>(gBlockY) *
+                         static_cast<size_t>(gBlockX + 2 * radius) * sizeof(float);
+    gaussianBlurHorizontalShared<<<grid, block, bytes, stream>>>(
+        d_src, d_dst, ksize, width, height);
+    CUDA_CHECK_KERNEL("gaussianBlurHorizontalShared");
+}
+
+// Variant C: collaborative shared-load fused grayscale + horizontal blur.
+void launch_fused_gray_horizontal_shared(const uint8_t* d_bgr, uint8_t* d_gray, float* d_tmp,
+                                         int ksize, int width, int height,
+                                         cudaStream_t stream) {
+    const dim3 grid = grid_for(width, height);
+    const dim3 block = block_shape();
+    const int radius = ksize / 2;
+    const size_t bytes = static_cast<size_t>(gBlockY) *
+                         static_cast<size_t>(gBlockX + 2 * radius) * sizeof(float);
+    fusedGrayHorizontalShared<<<grid, block, bytes, stream>>>(
+        d_bgr, d_gray, d_tmp, ksize, width, height);
+    CUDA_CHECK_KERNEL("fusedGrayHorizontalShared");
+}
+
 void launch_gaussian_blur_naive(const uint8_t* d_src, uint8_t* d_dst, int ksize,
                                 int width, int height, cudaStream_t stream) {
-    gaussianBlurNaive<<<grid_for(width, height), dim3(kBlockX, kBlockY), 0, stream>>>(
+    gaussianBlurNaive<<<grid_for(width, height), block_shape(), 0, stream>>>(
         d_src, d_dst, ksize, width, height);
     CUDA_CHECK_KERNEL("gaussianBlurNaive");
 }
@@ -388,7 +522,7 @@ void launch_gaussian_blur_separable(const uint8_t* d_src, float* d_tmp, uint8_t*
                                     int ksize,
                                     int width, int height, cudaStream_t stream) {
     const dim3 grid = grid_for(width, height);
-    const dim3 block(kBlockX, kBlockY);
+    const dim3 block = block_shape();
 
     gaussianBlurHorizontal<<<grid, block, 0, stream>>>(d_src, d_tmp, ksize, width, height);
     CUDA_CHECK_KERNEL("gaussianBlurHorizontal");
@@ -400,20 +534,33 @@ void launch_gaussian_blur_separable(const uint8_t* d_src, float* d_tmp, uint8_t*
     CUDA_CHECK_KERNEL("gaussianBlurVertical");
 }
 
+void launch_gaussian_blur_vertical_shared(const float* d_src, uint8_t* d_dst,
+                                          int ksize, int width, int height,
+                                          cudaStream_t stream) {
+    const dim3 grid = grid_for(width, height);
+    const dim3 block = block_shape();
+    const int radius = ksize / 2;
+    const size_t v_bytes = static_cast<size_t>(gBlockY + 2 * radius) *
+                           static_cast<size_t>(gBlockX) * sizeof(float);
+    gaussianBlurVerticalShared<<<grid, block, v_bytes, stream>>>(
+        d_src, d_dst, ksize, width, height);
+    CUDA_CHECK_KERNEL("gaussianBlurVerticalShared");
+}
+
 void launch_gaussian_blur_shared(const uint8_t* d_src, float* d_tmp, uint8_t* d_dst,
                                  int ksize,
                                  int width, int height, cudaStream_t stream) {
     const dim3 grid = grid_for(width, height);
-    const dim3 block(kBlockX, kBlockY);
+    const dim3 block = block_shape();
     const int radius = ksize / 2;
 
     // Dynamic shared memory, sized per pass. The horizontal tile is wide, the
     // vertical tile is tall; sizing each separately avoids reserving the
     // maximum of the two for both.
-    const size_t h_bytes = static_cast<size_t>(kBlockY) *
-                           static_cast<size_t>(kBlockX + 2 * radius) * sizeof(float);
-    const size_t v_bytes = static_cast<size_t>(kBlockY + 2 * radius) *
-                           static_cast<size_t>(kBlockX) * sizeof(float);
+    const size_t h_bytes = static_cast<size_t>(gBlockY) *
+                           static_cast<size_t>(gBlockX + 2 * radius) * sizeof(float);
+    const size_t v_bytes = static_cast<size_t>(gBlockY + 2 * radius) *
+                           static_cast<size_t>(gBlockX) * sizeof(float);
 
     gaussianBlurHorizontalShared<<<grid, block, h_bytes, stream>>>(
         d_src, d_tmp, ksize, width, height);
@@ -426,16 +573,16 @@ void launch_gaussian_blur_shared(const uint8_t* d_src, float* d_tmp, uint8_t* d_
 
 void launch_sobel_shared(const uint8_t* d_src, uint8_t* d_dst,
                          int width, int height, cudaStream_t stream) {
-    const size_t bytes = static_cast<size_t>(kBlockY + 2) *
-                         static_cast<size_t>(kBlockX + 2) * sizeof(float);
-    sobelShared<<<grid_for(width, height), dim3(kBlockX, kBlockY), bytes, stream>>>(
+    const size_t bytes = static_cast<size_t>(gBlockY + 2) *
+                         static_cast<size_t>(gBlockX + 2) * sizeof(float);
+    sobelShared<<<grid_for(width, height), block_shape(), bytes, stream>>>(
         d_src, d_dst, width, height);
     CUDA_CHECK_KERNEL("sobelShared");
 }
 
 void launch_sobel_naive(const uint8_t* d_src, uint8_t* d_dst,
                         int width, int height, cudaStream_t stream) {
-    sobelNaive<<<grid_for(width, height), dim3(kBlockX, kBlockY), 0, stream>>>(
+    sobelNaive<<<grid_for(width, height), block_shape(), 0, stream>>>(
         d_src, d_dst, width, height);
     CUDA_CHECK_KERNEL("sobelNaive");
 }

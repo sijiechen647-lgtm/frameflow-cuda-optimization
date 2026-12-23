@@ -1,0 +1,6 @@
+{
+  "entry": "scripts/backend_compare.py",
+  "protocol": "compute_89; default FMA; 20 warmups; 5 rotated rounds x 16 frames; C frontend 16x16; per-frame synchronize",
+  "validation": "checks within results.json; GPU base comparison on 8 sizes; F has edges check only; no independent CPU check claimed",
+  "historical_measurements": true
+}

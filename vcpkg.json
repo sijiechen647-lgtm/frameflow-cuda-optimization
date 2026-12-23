@@ -1,0 +1,11 @@
+{
+  "name": "frameflow",
+  "version-string": "0.1.0",
+  "dependencies": [
+    {
+      "name": "opencv4",
+      "default-features": false
+    }
+  ],
+  "builtin-baseline": "27c5bb0a5135fc82649f2634cf0488342fd3b058"
+}

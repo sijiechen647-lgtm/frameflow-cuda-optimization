@@ -1,0 +1,6 @@
+{
+  "entry": "scripts/c_block_extended.py",
+  "protocol": "Shape selection evidence; frontend only; downstream stays 16x16",
+  "validation": "Own correctness and recheck records",
+  "historical_measurements": true
+}

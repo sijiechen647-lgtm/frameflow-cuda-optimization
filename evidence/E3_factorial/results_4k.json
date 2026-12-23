@@ -1,0 +1,414 @@
+{
+  "experiment": "factorial_2x2 operator x scheduling ablation",
+  "resolution": "3840x2160",
+  "source_clip": "outputs\\integrated_4k\\source_4k.mp4",
+  "gpu": "b'NVIDIA GeForce RTX 5060 Laptop GPU'",
+  "opencv": "4.13.0",
+  "cupy": "13.6.0",
+  "numpy": "2.4.6",
+  "nframes": 1800,
+  "warmup_frames_per_cell": 30,
+  "rounds_per_condition": 4,
+  "round_orders": [
+    [
+      "orig_1x1",
+      "orig_2x2",
+      "opt_1x1",
+      "opt_2x2"
+    ],
+    [
+      "orig_2x2",
+      "opt_1x1",
+      "opt_2x2",
+      "orig_1x1"
+    ],
+    [
+      "opt_1x1",
+      "opt_2x2",
+      "orig_1x1",
+      "orig_2x2"
+    ],
+    [
+      "opt_2x2",
+      "orig_1x1",
+      "orig_2x2",
+      "opt_1x1"
+    ]
+  ],
+  "protocol": "All four cells use identical PINNED in/out staging (np.copyto into a pinned inp buffer, H2D from pinned inp, D2H into pinned ret) and identical gaussian_1d(5,1.4) weights / output semantics. Operator factor: orig(gray+shared-H+shared-V+naive-Sobel) vs opt(C64x2 fused gray+H, vert2, fast). Scheduling factor: 1x1 (one stream/one slot, submit then per-frame wait) vs 2x2 (two streams/two slots, ordered recycling). ONE unified host timer time.perf_counter() spans reader open + all decode + GPU + final drain + release (+ writer open/flush in encode mode); NO CUDA events are used. 30 warmup frames outside timer. Balanced Latin-square round order (4 rounds). mp4v grayscale 30fps.",
+  "cells": {
+    "orig_1x1": "original operator + single stream/single slot per-frame wait + pinned staging",
+    "orig_2x2": "original operator + two streams/two slots ordered recycling + pinned staging",
+    "opt_1x1": "C64x2+vert2+fast operator + single stream/single slot per-frame wait + pinned staging",
+    "opt_2x2": "C64x2+vert2+fast operator + two streams/two slots ordered recycling + pinned staging"
+  },
+  "validation": {
+    "orig_1x1": {
+      "hash_count": 1800,
+      "frames": 1800,
+      "hashlist_sha256": "9fac230e75006a3647cad270d5e4e80d07bbc951f515235dc4843a72bfdbfb69",
+      "readback": {
+        "frames": 1800,
+        "shape_mismatch": 0,
+        "resolution": "3840x2160",
+        "bytes": 64318874,
+        "ffmpeg_decode_rc": 0,
+        "ffmpeg_decoded_frames": 1800,
+        "ffmpeg_stderr": ""
+      }
+    },
+    "orig_2x2": {
+      "hash_count": 1800,
+      "frames": 1800,
+      "hashlist_sha256": "9fac230e75006a3647cad270d5e4e80d07bbc951f515235dc4843a72bfdbfb69",
+      "readback": {
+        "frames": 1800,
+        "shape_mismatch": 0,
+        "resolution": "3840x2160",
+        "bytes": 64318874,
+        "ffmpeg_decode_rc": 0,
+        "ffmpeg_decoded_frames": 1800,
+        "ffmpeg_stderr": ""
+      }
+    },
+    "opt_1x1": {
+      "hash_count": 1800,
+      "frames": 1800,
+      "hashlist_sha256": "9fac230e75006a3647cad270d5e4e80d07bbc951f515235dc4843a72bfdbfb69",
+      "readback": {
+        "frames": 1800,
+        "shape_mismatch": 0,
+        "resolution": "3840x2160",
+        "bytes": 64318874,
+        "ffmpeg_decode_rc": 0,
+        "ffmpeg_decoded_frames": 1800,
+        "ffmpeg_stderr": ""
+      }
+    },
+    "opt_2x2": {
+      "hash_count": 1800,
+      "frames": 1800,
+      "hashlist_sha256": "9fac230e75006a3647cad270d5e4e80d07bbc951f515235dc4843a72bfdbfb69",
+      "readback": {
+        "frames": 1800,
+        "shape_mismatch": 0,
+        "resolution": "3840x2160",
+        "bytes": 64318874,
+        "ffmpeg_decode_rc": 0,
+        "ffmpeg_decoded_frames": 1800,
+        "ffmpeg_stderr": ""
+      }
+    },
+    "compared": 1800,
+    "four_paths_bit_exact": true,
+    "mismatches_vs_orig_1x1": {
+      "orig_1x1": 0,
+      "orig_2x2": 0,
+      "opt_1x1": 0,
+      "opt_2x2": 0
+    },
+    "hashlist_sha256_by_cell": {
+      "orig_1x1": "9fac230e75006a3647cad270d5e4e80d07bbc951f515235dc4843a72bfdbfb69",
+      "orig_2x2": "9fac230e75006a3647cad270d5e4e80d07bbc951f515235dc4843a72bfdbfb69",
+      "opt_1x1": "9fac230e75006a3647cad270d5e4e80d07bbc951f515235dc4843a72bfdbfb69",
+      "opt_2x2": "9fac230e75006a3647cad270d5e4e80d07bbc951f515235dc4843a72bfdbfb69"
+    },
+    "encoded_video_orig_1x1": {
+      "frames": 1800,
+      "shape_mismatch": 0,
+      "resolution": "3840x2160",
+      "bytes": 64318874,
+      "ffmpeg_decode_rc": 0,
+      "ffmpeg_decoded_frames": 1800,
+      "ffmpeg_stderr": ""
+    },
+    "encoded_video_orig_2x2": {
+      "frames": 1800,
+      "shape_mismatch": 0,
+      "resolution": "3840x2160",
+      "bytes": 64318874,
+      "ffmpeg_decode_rc": 0,
+      "ffmpeg_decoded_frames": 1800,
+      "ffmpeg_stderr": ""
+    },
+    "encoded_video_opt_1x1": {
+      "frames": 1800,
+      "shape_mismatch": 0,
+      "resolution": "3840x2160",
+      "bytes": 64318874,
+      "ffmpeg_decode_rc": 0,
+      "ffmpeg_decoded_frames": 1800,
+      "ffmpeg_stderr": ""
+    },
+    "encoded_video_opt_2x2": {
+      "frames": 1800,
+      "shape_mismatch": 0,
+      "resolution": "3840x2160",
+      "bytes": 64318874,
+      "ffmpeg_decode_rc": 0,
+      "ffmpeg_decoded_frames": 1800,
+      "ffmpeg_stderr": ""
+    },
+    "encoded_video_sha256": {
+      "orig_1x1": "dce1109ab27e48d4bddda8aa78d7cec385d7bc2f009c03bd3addce6bb86240c1",
+      "orig_2x2": "dce1109ab27e48d4bddda8aa78d7cec385d7bc2f009c03bd3addce6bb86240c1",
+      "opt_1x1": "dce1109ab27e48d4bddda8aa78d7cec385d7bc2f009c03bd3addce6bb86240c1",
+      "opt_2x2": "dce1109ab27e48d4bddda8aa78d7cec385d7bc2f009c03bd3addce6bb86240c1"
+    },
+    "encoded_videos_byte_identical": true
+  },
+  "rounds": {
+    "with_encode": {
+      "orig_1x1": [
+        {
+          "seconds": 184.9816726000281,
+          "fps": 9.730693720626064,
+          "frames": 1800
+        },
+        {
+          "seconds": 168.93638640001882,
+          "fps": 10.654898203740668,
+          "frames": 1800
+        },
+        {
+          "seconds": 174.41308440000284,
+          "fps": 10.32032663255837,
+          "frames": 1800
+        },
+        {
+          "seconds": 179.99929949996294,
+          "fps": 10.000038916820177,
+          "frames": 1800
+        }
+      ],
+      "orig_2x2": [
+        {
+          "seconds": 118.99738810001872,
+          "fps": 15.126382425193052,
+          "frames": 1800
+        },
+        {
+          "seconds": 116.42432260001078,
+          "fps": 15.460686906327195,
+          "frames": 1800
+        },
+        {
+          "seconds": 122.99315499997465,
+          "fps": 14.634960782983175,
+          "frames": 1800
+        },
+        {
+          "seconds": 119.4140519000357,
+          "fps": 15.073602908197287,
+          "frames": 1800
+        }
+      ],
+      "opt_1x1": [
+        {
+          "seconds": 164.10901229997398,
+          "fps": 10.968319014130618,
+          "frames": 1800
+        },
+        {
+          "seconds": 173.73475359997246,
+          "fps": 10.360621365052463,
+          "frames": 1800
+        },
+        {
+          "seconds": 185.14987149997614,
+          "fps": 9.721853898236338,
+          "frames": 1800
+        },
+        {
+          "seconds": 169.15826330002164,
+          "fps": 10.64092267728886,
+          "frames": 1800
+        }
+      ],
+      "opt_2x2": [
+        {
+          "seconds": 119.85125819995301,
+          "fps": 15.018615799568684,
+          "frames": 1800
+        },
+        {
+          "seconds": 129.00036670005647,
+          "fps": 13.953448707516054,
+          "frames": 1800
+        },
+        {
+          "seconds": 122.27191700000549,
+          "fps": 14.721287145599584,
+          "frames": 1800
+        },
+        {
+          "seconds": 128.9650828000158,
+          "fps": 13.957266268663066,
+          "frames": 1800
+        }
+      ]
+    },
+    "no_encode": {
+      "orig_1x1": [
+        {
+          "seconds": 105.52075610001339,
+          "fps": 17.05825532840142,
+          "frames": 1800
+        },
+        {
+          "seconds": 108.72111719998065,
+          "fps": 16.55612126105268,
+          "frames": 1800
+        },
+        {
+          "seconds": 119.36082370002987,
+          "fps": 15.080324885522296,
+          "frames": 1800
+        },
+        {
+          "seconds": 114.2202751999721,
+          "fps": 15.759023490782482,
+          "frames": 1800
+        }
+      ],
+      "orig_2x2": [
+        {
+          "seconds": 71.0762512999936,
+          "fps": 25.32491468075163,
+          "frames": 1800
+        },
+        {
+          "seconds": 71.29785030003404,
+          "fps": 25.24620297000933,
+          "frames": 1800
+        },
+        {
+          "seconds": 79.25017199997092,
+          "fps": 22.712884459110835,
+          "frames": 1800
+        },
+        {
+          "seconds": 75.20890359999612,
+          "fps": 23.933336531182896,
+          "frames": 1800
+        }
+      ],
+      "opt_1x1": [
+        {
+          "seconds": 107.67636839998886,
+          "fps": 16.716759923714015,
+          "frames": 1800
+        },
+        {
+          "seconds": 113.09481779998168,
+          "fps": 15.915848621671254,
+          "frames": 1800
+        },
+        {
+          "seconds": 123.06436610000674,
+          "fps": 14.626492274272572,
+          "frames": 1800
+        },
+        {
+          "seconds": 111.40628419996938,
+          "fps": 16.157077788978935,
+          "frames": 1800
+        }
+      ],
+      "opt_2x2": [
+        {
+          "seconds": 72.35139179998077,
+          "fps": 24.878581534080155,
+          "frames": 1800
+        },
+        {
+          "seconds": 71.51053159998264,
+          "fps": 25.171117592425183,
+          "frames": 1800
+        },
+        {
+          "seconds": 81.91878120001638,
+          "fps": 21.97298316249412,
+          "frames": 1800
+        },
+        {
+          "seconds": 75.55547439999646,
+          "fps": 23.823555001066666,
+          "frames": 1800
+        }
+      ]
+    }
+  },
+  "summary": {
+    "with_encode": {
+      "median_seconds": {
+        "orig_1x1": 177.2061919499829,
+        "orig_2x2": 119.20572000002721,
+        "opt_1x1": 171.44650844999705,
+        "opt_2x2": 125.61849990001065
+      },
+      "median_fps": {
+        "orig_1x1": 10.160182774689273,
+        "orig_2x2": 15.099992666695169,
+        "opt_1x1": 10.500772021170661,
+        "opt_2x2": 14.339276707131326
+      },
+      "median_time_diff_s": {
+        "operator_at_1x1_orig_minus_opt": 3.021334499993827,
+        "operator_at_2x2_orig_minus_opt": -5.2024504999571946,
+        "scheduling_at_orig_1x1_minus_2x2": 56.54865569996764,
+        "scheduling_at_opt_1x1_minus_2x2": 44.49607049996848,
+        "joint_orig_1x1_minus_opt_2x2": 51.58769204997225,
+        "interaction_operator_effect_diff_1x1_minus_2x2": 8.223784999951022
+      },
+      "speedup_ratio_from_median_seconds": {
+        "operator_at_1x1": 1.0335946386546897,
+        "operator_at_2x2": 0.9489503544056977,
+        "scheduling_at_orig": 1.4865577922765991,
+        "scheduling_at_opt": 1.364818944554062,
+        "joint": 1.4106695438254304
+      },
+      "n_rounds": {
+        "orig_1x1": 4,
+        "orig_2x2": 4,
+        "opt_1x1": 4,
+        "opt_2x2": 4
+      }
+    },
+    "no_encode": {
+      "median_seconds": {
+        "orig_1x1": 111.47069619997637,
+        "orig_2x2": 73.25337695001508,
+        "opt_1x1": 112.25055099997553,
+        "opt_2x2": 73.95343309998862
+      },
+      "median_fps": {
+        "orig_1x1": 16.15757237591758,
+        "orig_2x2": 24.589769750596112,
+        "opt_1x1": 16.036463205325095,
+        "opt_2x2": 24.35106826757341
+      },
+      "median_time_diff_s": {
+        "operator_at_1x1_orig_minus_opt": -2.929577349976171,
+        "operator_at_2x2_orig_minus_opt": -0.8108556499937549,
+        "scheduling_at_orig_1x1_minus_2x2": 38.21731924996129,
+        "scheduling_at_opt_1x1_minus_2x2": 38.49819734998164,
+        "joint_orig_1x1_minus_opt_2x2": 37.32631405000575,
+        "interaction_operator_effect_diff_1x1_minus_2x2": -2.118721699982416
+      },
+      "speedup_ratio_from_median_seconds": {
+        "operator_at_1x1": 0.993052552588367,
+        "operator_at_2x2": 0.9905338248593947,
+        "scheduling_at_orig": 1.5217140948469738,
+        "scheduling_at_opt": 1.5178544970076961,
+        "joint": 1.5073092827112247
+      },
+      "n_rounds": {
+        "orig_1x1": 4,
+        "orig_2x2": 4,
+        "opt_1x1": 4,
+        "opt_2x2": 4
+      }
+    }
+  }
+}

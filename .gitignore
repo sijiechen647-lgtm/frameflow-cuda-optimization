@@ -55,3 +55,29 @@ results/*.nsys-rep
 
 # Local notes
 .notes/
+
+# Local environments, authoring intermediates, and private submission documents
+conda-cpp/
+vcpkg_installed/
+submission/
+reporting/
+.chart-data*/
+*.zip
+*.pdf
+*.pptx
+*.docx
+*.log
+.env
+.env.*
+
+# Store measured evidence under evidence/. outputs/ is for fresh runs.
+/outputs/*
+!/outputs/factorial_2x2/
+/outputs/factorial_2x2/*
+!/outputs/factorial_2x2/factorial_2x2.py
+!/outputs/factorial_2x2/rounds/
+/outputs/factorial_2x2/rounds/*
+!/outputs/factorial_2x2/rounds/.gitkeep
+!/outputs/integrated_4k/
+/outputs/integrated_4k/*
+!/outputs/integrated_4k/gen_4k_video.py
